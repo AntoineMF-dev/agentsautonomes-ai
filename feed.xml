@@ -6,7 +6,14 @@
   <description>Les agents IA autonomes en pratique : cas d&#x27;usage, outils et garde-fous pour les PME.</description>
   <language>fr-FR</language>
   <atom:link href="https://agentsautonomes.ai/feed.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Mon, 23 Nov 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Agent IA pour répondre aux avis clients : méthode</title>
+    <link>https://agentsautonomes.ai/agent-ia-reponse-avis-clients</link>
+    <guid isPermaLink="true">https://agentsautonomes.ai/agent-ia-reponse-avis-clients</guid>
+    <pubDate>Mon, 30 Nov 2026 08:00:00 +0000</pubDate>
+    <description>Un agent IA qui lit vos avis clients, prépare une réponse personnalisée et alerte sur les avis négatifs. Architecture, garde-fous et règles à respecter.</description>
+  </item>
   <item>
     <title>Agent IA pour les notes de frais : du ticket à la compta</title>
     <link>https://agentsautonomes.ai/agent-ia-notes-de-frais</link>
