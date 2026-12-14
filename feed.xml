@@ -6,7 +6,14 @@
   <description>Les agents IA autonomes en pratique : cas d&#x27;usage, outils et garde-fous pour les PME.</description>
   <language>fr-FR</language>
   <atom:link href="https://agentsautonomes.ai/feed.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Mon, 07 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Agent IA pour les questions internes : vos documents</title>
+    <link>https://agentsautonomes.ai/agent-ia-questions-internes-base-connaissances</link>
+    <guid isPermaLink="true">https://agentsautonomes.ai/agent-ia-questions-internes-base-connaissances</guid>
+    <pubDate>Mon, 14 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Un agent IA qui répond aux questions des salariés à partir de vos procédures et documents internes, en citant ses sources. Méthode et garde-fous.</description>
+  </item>
   <item>
     <title>Agent IA de veille des appels d&#x27;offres publics</title>
     <link>https://agentsautonomes.ai/agent-ia-veille-appels-offres</link>
