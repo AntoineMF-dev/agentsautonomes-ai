@@ -6,7 +6,14 @@
   <description>Les agents IA autonomes en pratique : cas d&#x27;usage, outils et garde-fous pour les PME.</description>
   <language>fr-FR</language>
   <atom:link href="https://agentsautonomes.ai/feed.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Agent IA de prise de rendez-vous : méthode et limites</title>
+    <link>https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous</link>
+    <guid isPermaLink="true">https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous</guid>
+    <pubDate>Mon, 21 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Un agent IA qui lit les demandes de rendez-vous, propose des créneaux libres, confirme et envoie les rappels. Architecture, garde-fous et mise en place.</description>
+  </item>
   <item>
     <title>Agent IA pour les questions internes : vos documents</title>
     <link>https://agentsautonomes.ai/agent-ia-questions-internes-base-connaissances</link>

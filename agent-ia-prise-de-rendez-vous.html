@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent IA de prise de rendez-vous : méthode et limites</title>
+  <meta name="description" content="Un agent IA qui lit les demandes de rendez-vous, propose des créneaux libres, confirme et envoie les rappels. Architecture, garde-fous et mise en place." />
+  <link rel="canonical" href="https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0d0f12; --surface: #151820; --border: #1e2230; --accent: #00e5a0; --accent-dim: rgba(0,229,160,0.12); --text: #e8eaf0; --muted: #6b7080; --heading: #ffffff; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.75; }
+    header { border-bottom: 1px solid var(--border); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
+    .logo span { color: var(--heading); }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; margin-left: 2rem; }
+    .hero { max-width: 760px; margin: 4rem auto 0; padding: 0 2rem; }
+    .tag { display: inline-block; background: var(--accent-dim); color: var(--accent); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--heading); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    article { max-width: 760px; margin: 0 auto; padding: 0 2rem 6rem; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--heading); margin: 3rem 0 1rem; }
+    h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--heading); margin: 2rem 0 0.75rem; }
+    p { margin-bottom: 1.25rem; }
+    .tool { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; margin: 1.5rem 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
+    .tool-info h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .tool-info p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .tool-price { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
+    blockquote { border-left: 2px solid var(--accent); padding: 1rem 1.5rem; margin: 2rem 0; color: var(--muted); font-style: italic; }
+    .cta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2.5rem; text-align: center; margin: 4rem 0 2rem; }
+    .cta-box h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--heading); margin: 0 0 0.75rem; }
+    .cta-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .btn { display: inline-block; background: var(--accent); color: #0d0f12; font-weight: 600; padding: 0.85rem 2rem; border-radius: 3px; text-decoration: none; }
+    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.8rem; }
+    @media (max-width: 640px) { .tool { grid-template-columns: 1fr; } nav { display: none; } .hero, article { padding-left: 1.25rem; padding-right: 1.25rem; } }
+  </style>
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="AgentsAutonomes.ai" />
+  <meta property="og:title" content="Agent IA de prise de rendez-vous : méthode et limites" />
+  <meta property="og:description" content="Un agent IA qui lit les demandes de rendez-vous, propose des créneaux libres, confirme et envoie les rappels. Architecture, garde-fous et mise en place." />
+  <meta property="og:url" content="https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous" />
+  <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-07" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Agent IA de prise de rendez-vous : méthode et limites" />
+  <meta name="twitter:description" content="Un agent IA qui lit les demandes de rendez-vous, propose des créneaux libres, confirme et envoie les rappels. Architecture, garde-fous et mise en place." />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Agent IA de prise de rendez-vous : méthode et limites", "description": "Un agent IA qui lit les demandes de rendez-vous, propose des créneaux libres, confirme et envoie les rappels. Architecture, garde-fous et mise en place.", "inLanguage": "fr-FR", "mainEntityOfPage": "https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "image": "https://agentsautonomes.ai/og-image.png", "author": {"@type": "Organization", "name": "AgentsAutonomes.ai", "url": "https://agentsautonomes.ai/", "sameAs": ["https://www.linkedin.com/company/agentsautonomes"]}, "publisher": {"@type": "Organization", "name": "AgentsAutonomes.ai", "url": "https://agentsautonomes.ai/", "sameAs": ["https://www.linkedin.com/company/agentsautonomes"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://agentsautonomes.ai/"}, {"@type": "ListItem", "position": 2, "name": "Agent IA de prise de rendez-vous : méthode et limites", "item": "https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Un simple lien de réservation ne suffit-il pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour des rendez-vous standards, si. L'agent devient utile quand les demandes arrivent par e-mail, en texte libre, ou quand il faut appliquer des règles selon le motif."}}, {"@type": "Question", "name": "L'agent peut-il gérer plusieurs agendas ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, s'il a accès à chaque agenda. Définissez clairement qui peut recevoir quel type de rendez-vous."}}, {"@type": "Question", "name": "Que se passe-t-il en cas d'erreur de créneau ?", "acceptedAnswer": {"@type": "Answer", "text": "D'où l'intérêt de commencer en mode brouillon et de vérifier la disponibilité juste avant la création de l'événement."}}]}]</script>
+  <style id="seo-extra">
+.related{margin:3rem 0 2rem;padding-top:2rem;border-top:1px solid var(--border,#ddd)}
+.related h2{margin-top:0}
+.related ul{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.related a{display:block;padding:1rem 1.25rem;background:var(--surface,#fff);border:1px solid var(--border,#ddd);border-radius:4px;color:var(--accent,#1a3a5c);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--accent,#1a3a5c)}
+</style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0d0f12" />
+  <meta property="og:image" content="https://agentsautonomes.ai/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://agentsautonomes.ai/og-image.png" />
+  <link rel="alternate" type="application/rss+xml" title="AgentsAutonomes.ai" href="https://agentsautonomes.ai/feed.xml" />
+  <meta name="robots" content="max-image-preview:large" />
+
+<style>
+.nl-inline{margin:2rem 0;padding:1rem 1.25rem;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.nl-inline p{margin:0!important;font-size:.95rem}
+.nl-inline a{font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.share{margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.share a,.share button{border:1px solid var(--border);border-radius:4px;padding:.35rem .7rem;color:inherit;text-decoration:none;background:none;font:inherit;cursor:pointer}
+.share a:hover,.share button:hover{color:var(--accent);border-color:var(--accent)}
+.sister{max-width:720px;margin:0 auto 2.5rem;padding:1.25rem 1.5rem;border:1px solid var(--border);border-radius:8px;font-size:.9rem;color:var(--muted)}
+.sister strong{color:var(--heading)}
+.sister a{color:var(--accent);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="promo-bar" style="background:#00e5a0;color:#0d0f12;text-align:center;font:600 14px/1.4 Inter,system-ui,sans-serif;padding:.55rem 1rem">🎁 Offert : le workflow n8n qui trie vos e-mails avec l'IA, guide inclus. <a href="/workflow-gratuit-tri-emails" style="color:#0d0f12;text-decoration:underline;font-weight:700;white-space:nowrap">Le recevoir gratuitement →</a></div>
+<header>
+  <a href="/" class="logo">agents<span>autonomes</span>.ai</a>
+  <nav><a href="/">Accueil</a><a href="/#newsletter">Newsletter</a></nav>
+</header>
+<div class="hero">
+  <div class="tag">Relation client</div>
+  <h1>Agent IA de prise de rendez-vous : méthode et limites</h1>
+  <p class="meta">Décembre 2026 &nbsp;·&nbsp; 5 min de lecture</p>
+</div>
+<article>
+
+  <p>Les échanges pour caler un rendez-vous (« mardi ? », « plutôt jeudi matin », « finalement vendredi ») prennent du temps pour un résultat simple. Un agent IA peut lire la demande, consulter votre agenda, proposer des créneaux et confirmer, en vous laissant la main sur les cas particuliers.</p>
+  <p><strong>Transparence :</strong> cet article décrit une architecture et des bonnes pratiques. Aucun gain chiffré n'est annoncé : mesurez-le sur vos propres demandes.</p>
+
+  <h2>Ce que fait l'agent, étape par étape</h2>
+  <ul style="margin:0 0 1.25rem 1.25rem"><li style="margin-bottom:.5rem"><strong>Réception :</strong> la demande arrive par e-mail ou par un formulaire du site.</li><li style="margin-bottom:.5rem"><strong>Compréhension :</strong> un modèle de langage identifie le motif, la durée souhaitée et les préférences (jour, horaire, visio ou sur place).</li><li style="margin-bottom:.5rem"><strong>Disponibilités :</strong> l'agent interroge votre agenda et ne retient que les créneaux réellement libres, en respectant vos règles (pauses, marges entre rendez-vous).</li><li style="margin-bottom:.5rem"><strong>Proposition :</strong> il répond avec deux ou trois créneaux, ou un lien de réservation.</li><li style="margin-bottom:.5rem"><strong>Confirmation :</strong> une fois le créneau choisi, il crée l'événement et envoie la confirmation.</li><li style="margin-bottom:.5rem"><strong>Rappel :</strong> il envoie un rappel la veille et gère les annulations simples.</li></ul>
+
+      <div class="nl-inline"><p>🎁 Offert à l'inscription : le guide <strong>« 5 agents IA prêts à copier pour une PME »</strong> (PDF), puis un agent concret chaque semaine.</p><a href="https://03124398.sibforms.com/serve/MUIFAFoM4hHHdN91Irjh6RF7mz8A6AqR2L54ja7v11FdkFUrKPVjuO4hBA1Hdj2mA7E3m-qy5Ovrz7IEh31uVUu8ZAYDPbViiphznXEX52qH3pJnhe-T1twydxlFKp_mQdDWNf0rJgM9FrRKhjdtGIbDvvUkDEi6JUlCnSiT_rltLqIQQgnr-KeSklNvsvgtqaiH7cwOMr-bWRfIUg==" target="_blank" rel="noopener">Recevoir le guide →</a></div>
+
+  <h2>Ce que l'agent fait bien, ce qu'il ne doit pas faire</h2>
+  <div style="overflow-x:auto;margin:1.5rem 0"><table style="border-collapse:collapse;width:100%;font-size:.95rem"><thead><tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid var(--border)">L'agent peut</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid var(--border)">L'agent ne doit pas</th></tr></thead><tbody><tr><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Proposer des créneaux libres et confirmer</td><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Déplacer un rendez-vous existant sans votre accord</td></tr><tr><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Envoyer les confirmations et rappels</td><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Accepter une demande hors de vos règles (urgence, durée inhabituelle)</td></tr><tr><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Préparer une fiche de contexte avant le rendez-vous</td><td style="padding:.5rem;border-bottom:1px solid var(--border);vertical-align:top">Promettre un prix ou un délai</td></tr></tbody></table></div>
+
+  <h2>Les garde-fous indispensables</h2>
+  <ul style="margin:0 0 1.25rem 1.25rem"><li style="margin-bottom:.5rem"><strong>Pas de double réservation :</strong> l'agent doit vérifier à nouveau la disponibilité juste avant de créer l'événement, car deux demandes peuvent arriver en même temps.</li><li style="margin-bottom:.5rem"><strong>Fuseaux horaires et dates :</strong> faites toujours écrire la date complète (jour, date, heure, fuseau) dans la confirmation.</li><li style="margin-bottom:.5rem"><strong>Cas sensibles :</strong> une demande urgente, une réclamation ou un motif médical ou juridique doit être transmis à une personne.</li><li style="margin-bottom:.5rem"><strong>Données personnelles :</strong> ne collectez que ce qui est utile au rendez-vous et prévoyez une durée de conservation. Voir <a href="https://assistantjuridique.ai/rgpd-pme-obligations" style="color:var(--accent)">les obligations RGPD des PME</a>.</li></ul>
+
+  <h2>Mise en place pas à pas</h2>
+  <ol style="margin:0 0 1.25rem 1.25rem">
+    <li style="margin-bottom:.5rem">Écrivez vos règles : types de rendez-vous, durées, plages autorisées, délai minimum de prévenance.</li>
+    <li style="margin-bottom:.5rem">Connectez votre agenda et votre messagerie à n8n.</li>
+    <li style="margin-bottom:.5rem">Construisez le flux : lecture de la demande, recherche de créneaux, réponse, création de l'événement, rappel.</li>
+    <li style="margin-bottom:.5rem">Commencez en mode brouillon : l'agent prépare la réponse, vous l'envoyez. Passez à l'envoi automatique une fois les réponses fiables.</li>
+  </ol>
+  <div style="background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.3);border-radius:12px;padding:1.25rem;margin:1.5rem 0"><p style="margin:0"><strong>Pour démarrer avec n8n :</strong> le <a href="/workflow-gratuit-tri-emails" style="color:var(--accent)">workflow gratuit de tri des e-mails</a> sait déjà repérer les demandes de rendez-vous dans votre boîte : c'est la première brique de cet agent.</p></div>
+  <p>Pour les demandes commerciales, lisez <a href="/agent-ia-demandes-de-devis" style="color:var(--accent)">l'agent IA pour les demandes de devis</a>, et pour la suite du rendez-vous, <a href="/agent-ia-compte-rendu-de-reunion" style="color:var(--accent)">l'agent IA de compte rendu de réunion</a>.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Un simple lien de réservation ne suffit-il pas ?</h3>
+  <p>Pour des rendez-vous standards, si. L'agent devient utile quand les demandes arrivent par e-mail, en texte libre, ou quand il faut appliquer des règles selon le motif.</p>
+  <h3>L'agent peut-il gérer plusieurs agendas ?</h3>
+  <p>Oui, s'il a accès à chaque agenda. Définissez clairement qui peut recevoir quel type de rendez-vous.</p>
+  <h3>Que se passe-t-il en cas d'erreur de créneau ?</h3>
+  <p>D'où l'intérêt de commencer en mode brouillon et de vérifier la disponibilité juste avant la création de l'événement.</p>
+
+  <div class="cta-box">
+    <h3>Un agent concret chaque semaine</h3>
+    <p>Cas d'usage réels, outils testés, sans jargon technique.</p>
+    <a href="https://03124398.sibforms.com/serve/MUIFAFoM4hHHdN91Irjh6RF7mz8A6AqR2L54ja7v11FdkFUrKPVjuO4hBA1Hdj2mA7E3m-qy5Ovrz7IEh31uVUu8ZAYDPbViiphznXEX52qH3pJnhe-T1twydxlFKp_mQdDWNf0rJgM9FrRKhjdtGIbDvvUkDEi6JUlCnSiT_rltLqIQQgnr-KeSklNvsvgtqaiH7cwOMr-bWRfIUg==" target="_blank" rel="noopener" class="btn">Recevoir le guide des 5 agents IA →</a>
+  </div>
+  <div class="share" aria-label="Partager cet article">Partager : <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fagentsautonomes.ai%2Fagent-ia-prise-de-rendez-vous" target="_blank" rel="noopener">LinkedIn</a> <a href="https://x.com/intent/post?url=https%3A%2F%2Fagentsautonomes.ai%2Fagent-ia-prise-de-rendez-vous&amp;text=Agent%20IA%20de%20prise%20de%20rendez-vous%20%3A%20m%C3%A9thode%20et%20limites" target="_blank" rel="noopener">X</a> <a href="https://wa.me/?text=Agent%20IA%20de%20prise%20de%20rendez-vous%20%3A%20m%C3%A9thode%20et%20limites%20https%3A%2F%2Fagentsautonomes.ai%2Fagent-ia-prise-de-rendez-vous" target="_blank" rel="noopener">WhatsApp</a> <a href="mailto:?subject=Agent%20IA%20de%20prise%20de%20rendez-vous%20%3A%20m%C3%A9thode%20et%20limites&amp;body=Cet%20article%20devrait%20t%27int%C3%A9resser%20%3A%20https%3A%2F%2Fagentsautonomes.ai%2Fagent-ia-prise-de-rendez-vous">E-mail</a> <button type="button" class="share-copy" data-url="https://agentsautonomes.ai/agent-ia-prise-de-rendez-vous">Copier le lien</button></div>
+
+  <section class="related" aria-label="À lire aussi"><h2>À lire aussi</h2><ul><li><a href="/agent-ia-demandes-de-devis">Agent IA pour traiter les demandes de devis : qualifier, préparer, relancer</a></li><li><a href="/agent-ia-compte-rendu-de-reunion">Agent IA de compte rendu de réunion : des notes brutes au CR validé</a></li><li><a href="/agent-ia-trier-emails-n8n">Agent IA pour trier ses emails avec n8n : architecture, étapes et limites</a></li></ul></section>
+
+</article>
+<aside class="sister" aria-label="Du même éditeur"><strong>Du même éditeur :</strong> <a href="https://assistantjuridique.ai/?utm_source=agentsautonomes.ai&amp;utm_medium=referral&amp;utm_campaign=cross" rel="noopener">AssistantJuridique.ai</a> — L'IA juridique expliquée simplement pour les TPE et PME : contrats, RGPD, RH. <br><a href="https://modelefinance.ai/?utm_source=agentsautonomes.ai&amp;utm_medium=referral&amp;utm_campaign=cross" rel="noopener">modelefinance.ai</a> — Du P&amp;L au commentaire CODIR : outil gratuit et guides de reporting financier pour PME.</aside>
+<footer><p>© 2026 AgentsAutonomes.ai — Tous droits réservés &nbsp;·&nbsp; <a href="/mentions-legales" style="color:inherit">Mentions légales</a> &nbsp;·&nbsp; <a href="/confidentialite" style="color:inherit">Confidentialité</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/agentsautonomes" target="_blank" rel="noopener" style="color:inherit">LinkedIn</a></p></footer>
+<script>
+document.querySelectorAll('.share-copy').forEach(function(b){b.addEventListener('click',function(){
+  navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent='Lien copié ✓';setTimeout(function(){b.textContent='Copier le lien'},1800)});
+});});
+</script>
+</body>
+</html>
